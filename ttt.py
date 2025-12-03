@@ -25,6 +25,14 @@ def print_board():
     print("\n")
 
 
+# board = [22, 222]
+def is_full():
+    # empty or partially empty
+    return not (' ' in board) 
+
+
+# board = [1,2,4,4]
+# print(' ' not in board)
 
 def check_winner(player):
     for condition in WIN_COMBINATIONS: 
@@ -46,6 +54,7 @@ def play():
 
     # while not game_over:
     while True:
+
         move = input(f"Player {current_player}, enter your move (0-8): ")
         try:
             if move == 'exit':
@@ -71,13 +80,23 @@ def play():
                     break
                 else:
                     current_player = 'X'
-                    # board = clear_board()
+
+
+            if is_full(): 
+                print('Draw!')
+                game_over = input(f'Do you want to keep playing? Type: y or n ')
+                if game_over == 'n':
+                    print('Game Exited! Come Again!')
+                    break
+                else:
+                    current_player = 'X'
+
 
             current_player = 'O' if current_player == 'X' else 'X'
-
         except:
             print("Error!!")
 
+    
 
 if __name__ == "__main__":
     play()
